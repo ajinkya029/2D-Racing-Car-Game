@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ==========================================
+         Racing Game
+         Author : Your Name
+         ========================================== -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>2D Racing Game</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ==========================================
+            GAME WRAPPER
+    =========================================== -->
+
+    <div class="game-wrapper">
+
+        <!-- ======================================
+                START SCREEN
+        ======================================= -->
+
+        <div class="start-screen active" id="startScreen">
+
+            <h1>🏎️ Racing Game</h1>
+
+            <p>
+                Avoid enemy cars and survive as long as possible.
+            </p>
+
+            <div class="instructions">
+
+                <h3>Controls</h3>
+
+                <ul>
+                    <li>⬅ Left Arrow → Move Left</li>
+                    <li>➡ Right Arrow → Move Right</li>
+                    <li>⬆ Up Arrow → Speed Up</li>
+                    <li>⬇ Down Arrow → Slow Down</li>
+                </ul>
+
+            </div>
+
+            <button id="startBtn">
+                Start Game
+            </button>
+
+        </div>
+
+        <!-- ======================================
+                HUD
+        ======================================= -->
+
+        <div class="hud">
+
+            <div class="score-box">
+                Score :
+                <span id="score">0</span>
+            </div>
+
+            <div class="speed-box">
+                Speed :
+                <span id="speed">5</span>
+            </div>
+
+        </div>
+
+        <!-- ======================================
+                GAME AREA
+        ======================================= -->
+
+        <div class="game-area" id="gameArea">
+
+            <!-- Road -->
+
+            <div class="road">
+
+                <!-- Lane Divider -->
+
+                <div class="line line1"></div>
+                <div class="line line2"></div>
+                <div class="line line3"></div>
+                <div class="line line4"></div>
+                <div class="line line5"></div>
+                <div class="line line6"></div>
+                <div class="line line7"></div>
+                <div class="line line8"></div>
+
+                <!-- Player Car -->
+
+                <div class="player-car" id="player">
+
+                    🚗
+
+                </div>
+
+                <!-- Enemy Cars
+                     Created Dynamically
+                -->
+
+            </div>
+
+        </div>
+
+        <!-- ======================================
+                GAME OVER SCREEN
+        ======================================= -->
+
+        <div class="game-over" id="gameOver">
+
+            <h1>💥 Game Over</h1>
+
+            <p>
+                Your Score
+            </p>
+
+            <h2 id="finalScore">
+                0
+            </h2>
+
+            <button id="restartBtn">
+                Play Again
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+            AUDIO (Optional)
+    =========================================== -->
+
+    <!--
+    <audio id="bgMusic" loop>
+        <source src="assets/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="crashSound">
+        <source src="assets/crash.mp3" type="audio/mpeg">
+    </audio>
+    -->
+
+    <!-- ==========================================
+            JAVASCRIPT
+    =========================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,641 @@
+/* =========================================================
+   2D RACING GAME
+   style.css
+   ---------------------------------------------------------
+   Part 2
+   - Global Styles
+   - Start Screen
+   - HUD
+   - Road
+   - Cars
+   - Game Over Screen
+   - Animations
+   - Responsive Design
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0d0d0d;
+    overflow: hidden;
+    user-select: none;
+}
+
+
+/* =========================================================
+   GAME WRAPPER
+========================================================= */
+
+.game-wrapper {
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    background:
+        linear-gradient(to bottom,
+            #0f172a,
+            #111827,
+            #0b1120);
+}
+
+
+/* =========================================================
+   GAME AREA
+========================================================= */
+
+.game-area {
+
+    width: 420px;
+    height: 100vh;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #4b5563;
+
+    border-left: 8px solid #ffffff;
+    border-right: 8px solid #ffffff;
+
+    box-shadow:
+        0 0 25px rgba(0, 0, 0, .5);
+}
+
+
+/* =========================================================
+   ROAD
+========================================================= */
+
+.road {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   LANE MARKINGS
+========================================================= */
+
+.line {
+
+    position: absolute;
+
+    width: 12px;
+    height: 110px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: white;
+
+    border-radius: 10px;
+}
+
+.line1 {
+    top: -20px;
+}
+
+.line2 {
+    top: 130px;
+}
+
+.line3 {
+    top: 280px;
+}
+
+.line4 {
+    top: 430px;
+}
+
+.line5 {
+    top: 580px;
+}
+
+.line6 {
+    top: 730px;
+}
+
+.line7 {
+    top: 880px;
+}
+
+.line8 {
+    top: 1030px;
+}
+
+
+/* =========================================================
+   PLAYER CAR
+========================================================= */
+
+.player-car {
+
+    width: 70px;
+    height: 120px;
+
+    position: absolute;
+
+    bottom: 40px;
+    left: 175px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(to bottom,
+            #ef4444,
+            #b91c1c);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 50px;
+
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, .35);
+
+    transition:
+        left .08s linear,
+        transform .1s;
+}
+
+.player-car:active {
+    transform: scale(.95);
+}
+
+
+/* =========================================================
+   ENEMY CAR
+========================================================= */
+
+.enemy-car {
+
+    width: 70px;
+    height: 120px;
+
+    position: absolute;
+
+    top: -150px;
+
+    border-radius: 14px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 48px;
+
+    background:
+        linear-gradient(to bottom,
+            #2563eb,
+            #1e40af);
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, .4);
+}
+
+
+/* =========================================================
+   START SCREEN
+========================================================= */
+
+.start-screen {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        rgba(0, 0, 0, .90);
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 18px;
+
+    z-index: 100;
+
+    padding: 30px;
+
+    text-align: center;
+}
+
+
+/* Hidden by default */
+.start-screen:not(.active) {
+    display: none;
+}
+
+
+.start-screen h1 {
+
+    font-size: 50px;
+
+    color: #facc15;
+
+    text-shadow:
+        0 0 15px #facc15;
+}
+
+
+.start-screen p {
+
+    color: #f3f4f6;
+
+    max-width: 520px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   INSTRUCTIONS
+========================================================= */
+
+.instructions {
+
+    background: #111827;
+
+    padding: 25px;
+
+    border-radius: 14px;
+
+    width: 340px;
+
+    border: 2px solid #374151;
+}
+
+.instructions h3 {
+
+    margin-bottom: 15px;
+
+    color: #22c55e;
+}
+
+.instructions ul {
+
+    list-style: none;
+
+    text-align: left;
+}
+
+.instructions li {
+
+    margin: 12px 0;
+
+    color: #f8fafc;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+button {
+
+    padding: 14px 34px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    transition: .25s;
+}
+
+
+button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, .35);
+}
+
+
+button:active {
+
+    transform: scale(.95);
+}
+
+
+#startBtn {
+
+    background: #22c55e;
+
+    color: white;
+}
+
+
+#restartBtn {
+
+    background: #ef4444;
+
+    color: white;
+}
+
+
+/* =========================================================
+   HUD
+========================================================= */
+
+.hud {
+
+    position: absolute;
+
+    top: 15px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 430px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    z-index: 20;
+}
+
+
+.score-box,
+.speed-box {
+
+    background: rgba(17, 24, 39, .92);
+
+    color: white;
+
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    min-width: 130px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, .35);
+}
+
+
+#score,
+#speed {
+    color: #facc15;
+}
+
+
+/* =========================================================
+   GAME OVER
+========================================================= */
+
+.game-over {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        rgba(0, 0, 0, .92);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+    z-index: 120;
+
+    color: white;
+
+    text-align: center;
+}
+
+.game-over.active {
+    display: flex;
+}
+
+.game-over h1 {
+
+    color: #ef4444;
+
+    font-size: 55px;
+}
+
+.game-over p {
+
+    font-size: 22px;
+}
+
+#finalScore {
+
+    font-size: 65px;
+
+    color: #facc15;
+}
+
+
+/* =========================================================
+   ROAD ANIMATION
+========================================================= */
+
+@keyframes roadMove {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(150px);
+    }
+}
+
+
+/* Optional animation class */
+.moving {
+    animation: roadMove .4s linear infinite;
+}
+
+
+/* =========================================================
+   CAR SHAKE
+========================================================= */
+
+@keyframes shake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-4px);
+    }
+
+    40% {
+        transform: translateX(4px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.shake {
+
+    animation:
+        shake .25s linear 3;
+}
+
+
+/* =========================================================
+   EXPLOSION EFFECT
+========================================================= */
+
+@keyframes explode {
+
+    from {
+
+        transform: scale(1);
+
+        opacity: 1;
+    }
+
+    to {
+
+        transform: scale(1.8);
+
+        opacity: 0;
+    }
+}
+
+.explode {
+
+    animation:
+        explode .5s forwards;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:600px) {
+
+    .game-area {
+
+        width: 100%;
+    }
+
+    .hud {
+
+        width: 95%;
+    }
+
+    .score-box,
+    .speed-box {
+
+        font-size: 15px;
+
+        padding: 10px;
+    }
+
+    .start-screen h1 {
+
+        font-size: 36px;
+    }
+
+    .instructions {
+
+        width: 90%;
+    }
+
+    .player-car,
+    .enemy-car {
+
+        width: 60px;
+        height: 110px;
+
+        font-size: 42px;
+    }
+
+    .game-over h1 {
+
+        font-size: 42px;
+    }
+
+    #finalScore {
+
+        font-size: 48px;
+    }
+}
+
+
+/* =========================================================
+   EXTRA VISUAL EFFECTS
+========================================================= */
+
+.player-car:hover {
+
+    filter: brightness(1.08);
+}
+
+.enemy-car:hover {
+
+    filter: brightness(1.08);
+}
+
+button:hover {
+
+    letter-spacing: .5px;
+}
+
+.score-box,
+.speed-box {
+
+    backdrop-filter: blur(5px);
+}
