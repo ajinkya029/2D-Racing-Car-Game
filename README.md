@@ -55,7 +55,7 @@ Racing-Game/
 ## 1. Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/Racing-Game.git
+git clone https://github.com/ajinkya029/2D-Racing-Car-Game.git
 ```
 
 ---
